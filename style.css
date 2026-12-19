@@ -1,0 +1,276 @@
+
+/*body{
+    background-color: black;
+}
+
+p,h1,h2,li{
+    color: white;
+}
+
+
+.e,.j,.a{
+    display: flex;
+    list-style: none;
+    padding: 0;
+    gap: 20px;
+    
+    
+    justify-content: center;
+
+}
+.f,.k,.b{
+    list-style-type: none;
+    
+    
+}
+button{
+    color: white;
+    background-color: blue;
+}
+
+.pro:focus{
+    border-style: solid;
+    border-color: lightskyblue 2px;
+    color: blue;
+    
+}
+#del,#del-btn{
+    color: white;
+    background-color: red;
+}*/
+
+
+/* Global Reset & Typography */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: #09090b; /* Deep obsidian black */
+    background-image: radial-gradient(circle at top center, #1e1b4b 0%, #09090b 45%);
+    color: #fafafa;
+    padding: 40px 20px;
+    max-width: 1050px;
+    margin: 0 auto;
+    min-height: 100vh;
+}
+
+/* Main Title */
+body > h1:first-of-type {
+    text-align: center;
+    font-size: 2.1rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, #a78bfa, #38bdf8);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 40px;
+}
+
+/* Section Headers */
+pre {
+    font-family: inherit;
+    margin-top: 10px;
+}
+
+h1 {
+    font-size: 1.25rem;
+    color: #e4e4e7;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Column Headers */
+h2, h3 {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: #a1a1aa;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #27272a;
+    margin-bottom: 12px;
+}
+
+ul {
+    list-style: none;
+}
+
+/* Main Cards (.e = Do List, .j = Completed List, .a = Add Section) */
+ul.e, ul.j, ul.a {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    background-color: rgba(24, 24, 27, 0.85);
+    backdrop-filter: blur(10px);
+    border: 1px solid #27272a;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 32px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    transition: border-color 0.25s ease;
+}
+
+ul.e:hover, ul.j:hover, ul.a:hover {
+    border-color: #3f3f46;
+}
+
+/* Hides the accidental stray quote after <ul class="e"> */
+ul.e {
+    font-size: 0;
+}
+ul.e > li {
+    font-size: 1rem;
+}
+
+/* Columns */
+ul.e > li, ul.j > li, ul.a > li {
+    flex: 1;
+    min-width: 120px;
+}
+
+/* Data Rows */
+.row1, .go {
+    min-height: 46px;
+    padding: 10px 6px;
+    font-size: 0.98rem;
+    color: #f4f4f5;
+    text-transform: capitalize;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid rgba(39, 39, 42, 0.5);
+}
+
+/* Serial Number Highlight */
+#sn .row1, #snd .go {
+    color: #a78bfa;
+    font-weight: 700;
+}
+
+/* Completed List Muted Text */
+ul.j .go {
+    color: #71717a;
+}
+
+/* Custom Checkbox & Label */
+input[type="checkbox"] {
+    accent-color: #8b5cf6;
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    margin-right: 10px;
+    border-radius: 4px;
+}
+
+label {
+    cursor: pointer;
+    color: #c4b5fd;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Textareas in Add Section */
+textarea {
+    width: 100%;
+    height: 46px;
+    background-color: #09090b;
+    color: #fafafa;
+    border: 1px solid #3f3f46;
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-size: 0.95rem;
+    resize: none;
+    transition: all 0.2s ease;
+}
+
+textarea::placeholder {
+    color: #52525b;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.25);
+}
+
+
+
+
+
+/* Save Button */
+#bom {
+    display: block;
+    width: 100%;
+    max-width: 240px;
+    margin: 10px auto 50px auto;
+    padding: 15px 28px;
+    background: linear-gradient(135deg, #7c3aed, #2563eb);
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(124, 58, 237, 0.35);
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+#bom:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(124, 58, 237, 0.5);
+}
+
+#bom:active {
+    transform: translateY(0);
+}
+
+/* Responsive Stacking for Smaller Screens */
+@media (max-width: 720px) {
+    ul.e, ul.j, ul.a {
+        flex-direction: column;
+    }
+}
+
+
+/* Matches .row1, .row2, .row3, .go, .comp2, .comp3 */
+[class^="row"], .go, [class^="comp"] {
+    min-height: 46px;
+    padding: 10px 6px;
+    font-size: 0.98rem;
+    color: #f4f4f5;
+    text-transform: capitalize;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid rgba(39, 39, 42, 0.5);
+}
+
+/* Matches both #del and .del-btn */
+#del, .del-btn {
+    background-color: rgba(244, 63, 94, 0.12);
+    color: #fb7185;
+    border: 1px solid rgba(244, 63, 94, 0.4);
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    cursor: pointer;
+    min-height: unset;
+    transition: all 0.2s ease;
+}
+
+#del:hover, .del-btn:hover {
+    background-color: #f43f5e;
+    color: #ffffff;
+}
